@@ -1,0 +1,6 @@
+.DS_Store
+build/
+*.log
+config.json
+score-cache.json
+*.bak
