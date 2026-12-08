@@ -84,7 +84,7 @@ My baseline settings (cross-check with attached ip.net.coffee/claude/ screenshot
 1. **Never disrupt any running Claude, Clash, LuLu, or user account state**:
    - Never launch, scan-kill, or signal real `/Applications/Claude.app/` processes, and never `chmod` `/Applications/Claude.app/Contents/MacOS/Claude` during automated tests;
    - Never bind, listen on, or connect to live gate port `127.0.0.1:17897` in tests;
-   - Whenever `~/Applications/Claude 安全启动.app` or `/Applications/Claude.app` is running, **NEVER overwrite `~/Applications/Claude 安全启动.app`** (build & verify strictly in `~/claude-guard/build/`);
+   - Whenever `~/Applications/Claude护盾.app` or `/Applications/Claude.app` is running, **NEVER overwrite `~/Applications/Claude护盾.app`** (build & verify strictly in `~/claude-guard/build/`);
    - Never write test state to user `~/Library/` files (redirect all test/audit writes to a per-run `0700` temp directory with write protection on `~/Library/`).
 2. **Zero hardcoded personal data & zero credential leaks**:
    - Never read, print, log, or hardcode any Clash subscription URL, Token, Password, UUID, Secret, username, or personal IP; source and compiled binaries must contain ZERO personal hardcoding;
@@ -99,7 +99,7 @@ My baseline settings (cross-check with attached ip.net.coffee/claude/ screenshot
 Stage 0: Read-Only Environment Detection (Confirm Before Mutating)
 ======================================================================
 Inspect read-only and report (do NOT send direct public IPv6 probes and do NOT send external HTTP probes before confirming Clash routing):
-1. Toolchain & state: macOS version, `uname -m`, `swiftc --version`, whether `~/claude-guard` exists, and whether `Claude 安全启动.app` / `Claude.app` is currently running.
+1. Toolchain & state: macOS version, `uname -m`, `swiftc --version`, whether `~/claude-guard` exists, and whether `Claude护盾.app` / `Claude.app` is currently running.
 2. Legacy guard check: detect any older third-party guard (e.g. `ClaudeSafetyGuard`) or `/Applications/Claude.app/Contents/MacOS/Claude` permissions.
 3. Clash environment (Clash Verge Rev / Mihomo Party):
    - Client type, config dir, core process name & PID (MUST use `ps -axww -o pid=,args=` to avoid 80-col truncation);
@@ -128,9 +128,9 @@ Stage 1: Split DNS Leak Fix & Host IPv6 Hardening (As Confirmed)
    - With my approval, guide me to run `sudo networksetup -setv6LinkLocal "Wi-Fi"` (plus `sudo networksetup -setv6LinkLocal "iPhone USB"` if present), or set **System Settings → Wi-Fi → Details → TCP/IP → Configure IPv6 → Link-Local Only** (removes global IPv6 while preserving `fe80::`, AirDrop, Clash, and apps; restore via `sudo networksetup -setv6automatic "Wi-Fi"`).
 
 ======================================================================
-Stage 2: Build or Upgrade Native SwiftUI `Claude 安全启动.app` (v2.2 Hardened Spec)
+Stage 2: Build or Upgrade Native SwiftUI `Claude护盾.app` (v2.2 Hardened Spec)
 ======================================================================
-Build or upgrade the 9 Swift modules + `build.sh` in `~/claude-guard/` (`swiftc -O -parse-as-library` linking `AppKit`, `SwiftUI`, `Foundation`, `Network`, `SystemConfiguration`, `UserNotifications`, outputting `~/claude-guard/build/Claude 安全启动.app` with `codesign --force --deep --sign -`):
+Build or upgrade the 9 Swift modules + `build.sh` in `~/claude-guard/` (`swiftc -O -parse-as-library` linking `AppKit`, `SwiftUI`, `Foundation`, `Network`, `SystemConfiguration`, `UserNotifications`, outputting `~/claude-guard/build/Claude护盾.app` with `codesign --force --deep --sign -`):
 
 [7 Mandatory Implementation Guardrails]
 1. Never use `@State` — use `@ObservedObject` / `ObservableObject` / `@Published`.
@@ -208,10 +208,10 @@ With my approval, idempotently append a lightweight function to `~/.zshrc` that 
 ======================================================================
 Stage 5: T0–T7 Non-Destructive Isolated Verification Matrix
 ======================================================================
-Run all checks against `~/claude-guard/build/Claude 安全启动.app` (never touching running Claude, port `17897`, or user `~/Library/`):
+Run all checks against `~/claude-guard/build/Claude护盾.app` (never touching running Claude, port `17897`, or user `~/Library/`):
 
-- **T0 (Pre-Test Live Baseline Snapshot)**: Record ONLY `pid`/`ppid`/`lstart`/`comm` (never `ps args=`), `lsof -nP -iTCP:17897 -sTCP:LISTEN` (PID only), and `stat` metadata on `/Applications/Claude.app/Contents/MacOS/Claude`, live `config.json`, `score-cache.json`, `claude-guard.log`, and `~/Applications/Claude 安全启动.app/Contents/MacOS/claude-guard`.
-- **T1 (Isolated Build & Codesign)**: `cd ~/claude-guard && ./build.sh` + `codesign --verify --deep --strict "$HOME/claude-guard/build/Claude 安全启动.app"`.
+- **T0 (Pre-Test Live Baseline Snapshot)**: Record ONLY `pid`/`ppid`/`lstart`/`comm` (never `ps args=`), `lsof -nP -iTCP:17897 -sTCP:LISTEN` (PID only), and `stat` metadata on `/Applications/Claude.app/Contents/MacOS/Claude`, live `config.json`, `score-cache.json`, `claude-guard.log`, and `~/Applications/Claude护盾.app/Contents/MacOS/claude-guard`.
+- **T1 (Isolated Build & Codesign)**: `cd ~/claude-guard && ./build.sh` + `codesign --verify --deep --strict "$HOME/claude-guard/build/Claude护盾.app"`.
 - **T2 (`--self-test` — 25 Deterministic Scenarios S1–S22 under `.strictLoopbackAllowlist`, Zero External Network)**:
   Verify exact failed/passed check IDs, reason substrings, `allowsManualConfirm`, `LaunchGatePolicy`, and `OutboundAttemptRecorder` (both zero-attempt assertions on invalid/denied routes AND positive `>= 1` assertions on healthy/allowed hosts):
   * S1 healthy baseline (`9/9`, positive counts `>= 1`, `directIPv6 == 0`); S2 Clash stopped (`#1,#3..#8` fail, 0 outbound); S3 profile mismatch (`#2`); S4 proxy & TUN off (`#3`); S5 exit IP mismatch + score 503 (`#4,#5,#8`, `allowsManualConfirm == false`); S6 low score `50 < 85` (`#5`, `allowsManualConfirm == false`); S7 real 503 + empty cache (`#5`, `allowsManualConfirm == true` → override enables launch); S8 real 503 + valid 24h cache (`9/9`); S9 DNS geo `HK` (`#6`, `geoLookup >= 1`); S10a global IPv6 on `ifconfig` (`#7`, `directIPv6 == 0`); S10b `coreIPv6 == nil` (`#7` fail-closed); S11 `requireGlobalMode=true` + `mode=rule` (`#4,#5,#6,#8`, 0 outbound even with stale cache); S12a Rule split (`#4,#5,#6,#8`, 0 outbound); S12b Rule all 7 hosts verified w/ `dialer-proxy` (`9/9`); S13a/S13b LuLu toggle (`9` vs `8/8` items); S14 `mode == nil`, S15 `selectedNode == nil`, S16 Rule `/rules` timeout/malformed with valid `GLOBAL`, S17 partial Rule match (`claude.ai` only), S18 dangling `/proxies` node or cycle, S21 preceding indeterminate `RULE-SET`/`GEOSITE` before `MATCH` (all block `#4,#5,#6,#8` with `0` outbound); S19 business 3 verified while `ipinfo.io` & `ip.net.coffee` hit `DIRECT` (business `>= 1`, `ipinfo.io == 0`, `ip.net.coffee == 0`, `#5` fails); S20 business 3 + `ip.net.coffee` verified, `ip-api.com` verified-but-failing, `ipinfo.io`/`ipwho.is` unverified (`#4/#5` pass, `ip-api.com >= 1`, `ipinfo.io == 0`, `ipwho.is == 0`, `#6` fails); S22 missing key in `destinationRoutes` (`ip.net.coffee` + unit check `anthropic.com` → `.blocked`, `0` calls).
@@ -220,7 +220,7 @@ Run all checks against `~/claude-guard/build/Claude 安全启动.app` (never tou
 - **T5 (`--test-lifecycle`)**: `sandboxMode=true` + `SandboxChildOwner` + `RunLoop.main` pump covering `T5a` (dual-session single-close continuity), `T5b` (`gate_slammed < process_kill_started` + `TeardownReport`), `T5c` (concurrent `launch()`), `T5-race1/2/3` & `T5-fail`, `T5-open-prebind` & double-semaphore `T5-open-preready`, `T5-probe-pre-first` / `T5-probe-between-retry` / `T5-probe-spawned-unconnected` (atomic permit + joint port release barrier), `T5-slow-io` (`cutoffLatencyMs < 300ms` + off-queue reap), and `T5-stale-budget` (per-epoch anchor reset + `> 1500ms` stale cutoff).
 - **T6a (Hygiene, CLI Validation & Run-Scoped Cleanup)**: `--allow-real-claude`, `--gate-port 17897`, `--self-tset`, `--self-test --live-check` all exit `2` without opening GUI; `strings`/`grep` confirm 0 hardcoded personal data; run-scoped temp dir & handles 0 residue.
 - **T6b (`--live-check` Zero-Network Local Metadata Audit)**: `.localMetadataOnly` with isolated temp writes + read-only `GuardConfig.load(from: .live)`, active probes marked `SKIPPED`, exiting `0` (`OK`) or `10` (`AUDIT_COMPLETED_WITH_FINDINGS`).
-- **T7 (Post-Test Baseline Diff & Safe Install)**: Compare T0/T7 metadata (mark any natural user activity as `needs manual review`). Install to `~/Applications/Claude 安全启动.app` ONLY if no live instance is running; otherwise leave the verified build in `~/claude-guard/build/` and give me the one-line swap command plus `sudo tcpdump -i en0 -n 'not host <PROXY_SERVER_IP> and (port 443 or port 53)'` for optional independent packet inspection.
+- **T7 (Post-Test Baseline Diff & Safe Install)**: Compare T0/T7 metadata (mark any natural user activity as `needs manual review`). Install to `~/Applications/Claude护盾.app` ONLY if no live instance is running; otherwise leave the verified build in `~/claude-guard/build/` and give me the one-line swap command plus `sudo tcpdump -i en0 -n 'not host <PROXY_SERVER_IP> and (port 443 or port 53)'` for optional independent packet inspection.
 ```
 
 ---
@@ -229,10 +229,10 @@ Run all checks against `~/claude-guard/build/Claude 安全启动.app` (never tou
 
 | Scenario | Action |
 | :--- | :--- |
-| **Daily launch** | Open `~/Applications/Claude 安全启动.app` (pin to Dock), wait for 9/9 green, click Launch; open Desktop and additional Claude Code terminals concurrently |
+| **Daily launch** | Open `~/Applications/Claude护盾.app` (pin to Dock), wait for 9/9 green, click Launch; open Desktop and additional Claude Code terminals concurrently |
 | **Check #7 fails on a mobile hotspot** | Set Wi-Fi IPv6 to **Link-Local Only** in System Settings or run `sudo networksetup -setv6LinkLocal "Wi-Fi"` (and `"iPhone USB"` for USB tethering); AirDrop & normal browsing remain unaffected |
 | **Switching exit IP / node / profile** | Switch in Clash first, then update expected IP / country / profile in launcher Settings and re-check |
 | **After `Claude.app` auto-update** | Click the top-right Unlock/Lock button to re-apply `chmod 0644` and confirm LuLu directory & `ShipIt` rules remain active |
 | **`ip.net.coffee` temporarily down** | Reuses 24h local cache for the same IP automatically; if uncached and exit IP + route pass, verify manually and use single-session manual override |
-| **Swap in a newly verified build** | Click Safe Shutdown and quit the launcher, then run `rm -rf ~/Applications/"Claude 安全启动.app" && cp -R ~/claude-guard/build/"Claude 安全启动.app" ~/Applications/` |
-| **Clean uninstall** | Unlock via launcher (or `chmod 0755 /Applications/Claude.app/Contents/MacOS/Claude`), delete `~/Applications/Claude 安全启动.app`, `~/claude-guard`, `~/Library/Application Support/claude-guard`, `~/Library/Logs/claude-guard.log`, remove optional `~/.zshrc` wrapper, and remove LuLu rules as needed |
+| **Swap in a newly verified build** | Click Safe Shutdown and quit the launcher, then run `rm -rf ~/Applications/"Claude护盾.app" && cp -R ~/claude-guard/build/"Claude护盾.app" ~/Applications/` |
+| **Clean uninstall** | Unlock via launcher (or `chmod 0755 /Applications/Claude.app/Contents/MacOS/Claude`), delete `~/Applications/Claude护盾.app`, `~/claude-guard`, `~/Library/Application Support/claude-guard`, `~/Library/Logs/claude-guard.log`, remove optional `~/.zshrc` wrapper, and remove LuLu rules as needed |

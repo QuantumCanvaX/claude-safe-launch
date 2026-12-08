@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🛡️ Claude 安全启动（Claude Safe Launch）
+# 🛡️ Claude护盾（Claude Safe Launch）
 
 **macOS 端 Claude Desktop & Claude Code 防误直连、本地代理门禁、DNS/IPv6 防泄漏与 LuLu 出站过滤一体化部署指南**
 
@@ -19,7 +19,7 @@
 
 <p>
   <strong>无需下载预编译黑盒软件</strong> — 只需将一份脱敏、可审计的 Markdown 指引交给你的 AI 编程助手（Agy / Claude Code / Codex / Cursor），<br/>
-  即可在你的 Mac 上自动探测本机代理环境、从零原生编译签名 <code>Claude 安全启动.app</code>、修复 DNS/IPv6 泄漏并完成 25 场景全量隔离验收。
+  即可在你的 Mac 上自动探测本机代理环境、从零原生编译签名 <code>Claude护盾.app</code>、修复 DNS/IPv6 泄漏并完成 25 场景全量隔离验收。
 </p>
 
 <p>
@@ -39,7 +39,7 @@
 ## 🗺️ 技术架构总览（v2.2）
 
 <p align="center">
-  <img src="./assets/architecture-zh.png" alt="Claude 安全启动 v2.2 双层网络防护与零偷跑架构图" width="100%" />
+  <img src="./assets/architecture-zh.png" alt="Claude护盾 v2.2 双层网络防护与零偷跑架构图" width="100%" />
 </p>
 
 ---
@@ -71,7 +71,7 @@
 
 - **方式 A（最省事 — 直接给 Raw 链接）**：在 Agy / Claude Code / Codex / Cursor 中直接发送：
   ```text
-  请读取并严格按这份指南帮我在本机部署与验收「Claude 安全启动 v2.2」：
+  请读取并严格按这份指南帮我在本机部署与验收「Claude护盾 v2.2」：
   https://raw.githubusercontent.com/QuantumCanvaX/claude-safe-launch/main/docs/deployment-guide.zh-CN.md
 
   我当前确认的 Claude 出口信息：IP <填写或留空自动探测>，国家 <JP/US>，最低参考分 <85>，叠加 LuLu：<是/否>。
@@ -81,8 +81,8 @@
 
 ### 第 3 步：确认参数 & 验收体验
 1. AI 会先执行 **阶段 0 只读探测**，列出你的 Clash 客户端、端口、订阅名称/UID（不碰 URL）、出口 IP、DNS、IPv6 与 Claude 安装路径，**等你人工确认后再动手**；
-2. 随后在本机原生编译签名 `~/claude-guard/build/Claude 安全启动.app`（同时兼容 Apple Silicon 与 Intel Mac），并自动跑完 **T0–T7 零侵扰全量隔离验收**（包含 25 个确定性场景、门禁断流、默认拒绝子进程白名单与测试前后基线无损比对）；
-3. 验收通过后安装到 `~/Applications/Claude 安全启动.app`（可拖进 Dock），日常点击图标待 **9/9 全绿**后点「安全打开」即可同时守护桌面端与多个 Claude Code 终端。
+2. 随后在本机原生编译签名 `~/claude-guard/build/Claude护盾.app`（同时兼容 Apple Silicon 与 Intel Mac），并自动跑完 **T0–T7 零侵扰全量隔离验收**（包含 25 个确定性场景、门禁断流、默认拒绝子进程白名单与测试前后基线无损比对）；
+3. 验收通过后安装到 `~/Applications/Claude护盾.app`（可拖进 Dock），日常点击图标待 **9/9 全绿**后点「安全打开」即可同时守护桌面端与多个 Claude Code 终端。
 
 ---
 
@@ -137,7 +137,7 @@ sudo networksetup -setv6LinkLocal "iPhone USB"
 <details>
 <summary><strong>2. 升级官方 Claude.app 后需要做什么？</strong></summary>
 
-升级覆盖 `/Applications/Claude.app` 后原版防误点权限锁会被重置。只需打开 `Claude 安全启动.app`，点击右上角「🔓 原版未锁」一键重新上锁，并在 LuLu 中确认 `/Applications/Claude.app` 目录规则与阻止 `ShipIt` 规则仍有效。
+升级覆盖 `/Applications/Claude.app` 后原版防误点权限锁会被重置。只需打开 `Claude护盾.app`，点击右上角「🔓 原版未锁」一键重新上锁，并在 LuLu 中确认 `/Applications/Claude.app` 目录规则与阻止 `ShipIt` 规则仍有效。
 </details>
 
 <details>
@@ -150,7 +150,7 @@ sudo networksetup -setv6LinkLocal "iPhone USB"
 <summary><strong>4. 如何彻底卸载并恢复原状？</strong></summary>
 
 1. 在启动器内点「解锁原版」或执行 `chmod 0755 /Applications/Claude.app/Contents/MacOS/Claude`；
-2. 删除 `~/Applications/Claude 安全启动.app`、`~/claude-guard`、`~/Library/Application Support/claude-guard`、`~/Library/Logs/claude-guard.log`；
+2. 删除 `~/Applications/Claude护盾.app`、`~/claude-guard`、`~/Library/Application Support/claude-guard`、`~/Library/Logs/claude-guard.log`；
 3. 如安装了 `~/.zshrc` 防误敲 wrapper，删除对应函数片段；
 4. 如安装了 LuLu，在 LuLu 规则列表中按需移除对应目录规则。
 </details>

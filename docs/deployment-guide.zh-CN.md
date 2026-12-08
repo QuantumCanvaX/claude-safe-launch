@@ -1,7 +1,7 @@
-# Claude 安全启动 v2.2 — 单文件一键部署、零偷跑加固与全量隔离验收指南
+# Claude护盾 v2.2 — 单文件一键部署、零偷跑加固与全量隔离验收指南
 
 > **极简用法**：你只需把**这一份 `.md` 文件**转发给同事，**不需要附带任何压缩包或源码目录**。  
-> 无论同事是**首次从零安装**，还是**已有旧版 `~/claude-guard` 工程需要加固升级**，只需把本文件（首次部署附带一张 `https://ip.net.coffee/claude/` 截图）直接交给自己的 AI 编程助手（如 Agy / Claude Code / Codex），即可在本机自动探测环境、构建或升级原生 `Claude 安全启动.app`、按需修复 DNS/IPv6、核对 LuLu 防火墙并跑完 **T0–T7 零侵扰全量隔离验收**。
+> 无论同事是**首次从零安装**，还是**已有旧版 `~/claude-guard` 工程需要加固升级**，只需把本文件（首次部署附带一张 `https://ip.net.coffee/claude/` 截图）直接交给自己的 AI 编程助手（如 Agy / Claude Code / Codex），即可在本机自动探测环境、构建或升级原生 `Claude护盾.app`、按需修复 DNS/IPv6、核对 LuLu 防火墙并跑完 **T0–T7 零侵扰全量隔离验收**。
 
 ---
 
@@ -30,7 +30,7 @@
                                         │ 强制经本地门禁
                                         ▼
 ┌──────────────────────────────────────────────────────────────────────────────┐
-│ Layer 1 · Claude 安全启动.app（原生 SwiftUI + Network.framework 门禁）         │
+│ Layer 1 · Claude护盾.app（原生 SwiftUI + Network.framework 门禁）              │
 │  · 启动前 9 项 Fail-Closed 校验 + 显式三态路由与全 7 目的地逐主机出站门控        │
 │  · 每代次独立门禁 127.0.0.1:17897（独占绑定 + 原子派生许可 + 联合端口释放屏障）  │
 │  · 非阻塞状态队列 + 离队回收队列 + 独立守护 I/O 队列（单调时钟共享预算防阻塞）    │
@@ -75,7 +75,7 @@
 > 将下面整个代码块发给你的 AI 助手（首次安装请附带 `https://ip.net.coffee/claude/` 截图或填写占位信息；若已有 `~/claude-guard` 只需加固升级，将「部署模式」改为「已有工程加固升级」即可）：
 
 ```text
-请帮我在当前这台 macOS 电脑上，端到端完成「Claude 安全启动 v2.2」双层网络防护与多会话代理门禁方案的部署/加固与全量隔离验收。
+请帮我在当前这台 macOS 电脑上，端到端完成「Claude护盾 v2.2」双层网络防护与多会话代理门禁方案的部署/加固与全量隔离验收。
 
 我的基本信息如下（如已附 ip.net.coffee/claude/ 截图，请结合截图核对；已有配置时留空则沿用现网只读配置）：
 - 部署模式：<首次从零安装 / 已有 ~/claude-guard 工程加固升级，默认由你自动判断>
@@ -88,7 +88,7 @@
 1. **绝不干扰正在运行的 Claude、Clash、LuLu 与账号环境**：
    - 严禁拉起、扫描清理或发信号给真实 `/Applications/Claude.app/` 进程，严禁在测试中修改 `/Applications/Claude.app/Contents/MacOS/Claude` 的权限；
    - 严禁在测试中绑定、监听或连接线上门禁端口 `127.0.0.1:17897`；
-   - 只要检测到 `~/Applications/Claude 安全启动.app` 或 `/Applications/Claude.app` 正在运行，**严禁热覆盖 `~/Applications/Claude 安全启动.app`**（只在 `~/claude-guard/build/` 编译与验收，待我主动关闭旧实例后再择机替换）；
+   - 只要检测到 `~/Applications/Claude护盾.app` 或 `/Applications/Claude.app` 正在运行，**严禁热覆盖 `~/Applications/Claude护盾.app`**（只在 `~/claude-guard/build/` 编译与验收，待我主动关闭旧实例后再择机替换）；
    - 严禁写入用户 `~/Library/` 任何线上状态文件进行测试（所有测试与只读审计均切换到当次独立 `0700` 临时目录）。
 2. **零个人硬编码与零凭据泄漏**：
    - 严禁读取、打印、记录或硬编码任何 Clash 订阅 URL、Token、Password、UUID、Secret 或个人用户名/IP；源码与二进制必须 0 个人硬编码；
@@ -103,7 +103,7 @@
 阶段 0：只读环境探测（首次安装必做；已有工程升级仅做轻量核对）
 ======================================================================
 请只读检测并向我汇报以下信息（不要发任何直连公网 IPv6 探针，不要在未确认 Clash 路由前发外网请求）：
-1. 系统与工具链：macOS 版本、CPU 架构（`uname -m`）、`swiftc --version`；检查 `~/claude-guard` 是否已存在及当前是否已有运行中的 `Claude 安全启动.app` / `Claude.app`。
+1. 系统与工具链：macOS 版本、CPU 架构（`uname -m`）、`swiftc --version`；检查 `~/claude-guard` 是否已存在及当前是否已有运行中的 `Claude护盾.app` / `Claude.app`。
 2. 旧守护排查：检查是否装有旧版第三方守护（如 `ClaudeSafetyGuard`）或 `/Applications/Claude.app/Contents/MacOS/Claude` 权限状态。
 3. Clash 环境探测（兼容 Clash Verge Rev 与 Mihomo Party）：
    - 客户端类型、配置目录、核心进程名与 PID（必须用 `ps -axww -o pid=,args=` 防 80 列截断）；
@@ -134,9 +134,9 @@
    - 征得我同意后，指导我执行 `sudo networksetup -setv6LinkLocal "Wi-Fi"`（若 `networksetup -listallnetworkservices` 含 `iPhone USB` 则同步执行 `sudo networksetup -setv6LinkLocal "iPhone USB"`），或在「系统设置 → Wi-Fi → 详细信息 → TCP/IP → 配置 IPv6」改为 **「仅本地链接」**（彻底去掉公网 IPv6，同时保留 `fe80::` 局域网发现，不影响 AirDrop / Clash / 国内 App；恢复自动命令为 `sudo networksetup -setv6automatic "Wi-Fi"`）。
 
 ======================================================================
-阶段 2：构建或升级原生 SwiftUI `Claude 安全启动.app`（v2.2 零偷跑加固全规范）
+阶段 2：构建或升级原生 SwiftUI `Claude护盾.app`（v2.2 零偷跑加固全规范）
 ======================================================================
-在 `~/claude-guard/` 下构建或升级以下 9 个 Swift 源码文件与 `build.sh`（使用 `swiftc -O -parse-as-library` 链接 `AppKit`、`SwiftUI`、`Foundation`、`Network`、`SystemConfiguration`、`UserNotifications`，生成 `~/claude-guard/build/Claude 安全启动.app` 并执行 `codesign --force --deep --sign -`）：
+在 `~/claude-guard/` 下构建或升级以下 9 个 Swift 源码文件与 `build.sh`（使用 `swiftc -O -parse-as-library` 链接 `AppKit`、`SwiftUI`、`Foundation`、`Network`、`SystemConfiguration`、`UserNotifications`，生成 `~/claude-guard/build/Claude护盾.app` 并执行 `codesign --force --deep --sign -`）：
 
 【7 条底层实现硬约束】
 1. 严禁使用 `@State` 宏，统一 `@ObservedObject` / `ObservableObject` / `@Published`。
@@ -145,7 +145,7 @@
 4. 经代理 `curl` 对瞬时错误码 `6,7,16,18,22,28,35,52,55,56,92` 自动重试，`connect-timeout 8`、`max-time 12`、`maxLatencyMs = 6000`。
 5. 启动 `Claude.app` 仅注入 `--proxy-server=http://127.0.0.1:17897`，**严禁**使用 `--proxy-bypass-list=<-loopback>`（会破坏本地 OAuth 回调与本地 MCP 服务）。
 6. 拉起桌面端或终端前先清除继承的 `NO_PROXY`/`no_proxy`，同时齐设大小写 `HTTP_PROXY`/`http_proxy`/`HTTPS_PROXY`/`https_proxy`/`ALL_PROXY`/`all_proxy` + `NODE_USE_ENV_PROXY=1`。
-7. 原生 UI 规范：透明一体化无重复标题栏（`.fullSizeContentView` + `titleVisibility = .hidden` + `titlebarAppearsTransparent = true`，尺寸约 `680 × 815` 完整展示 9 项不截断）；图标优先复用 `/Applications/Claude.app/Contents/Resources/` 官方图标（无桌面端时生成暖陶土色星芒 `AppIcon.icns`）；顶部栏仅留图标 + 「Claude 安全启动」+ 适当加大的「🔒 原版已锁定 / 📄 日志 / ⚙️ 设置」按钮（不堆砌多余 Clash/端口/IP 文本）；所有界面与通知对公网 IPv4/IPv6 前两段打码，保留 `127.0.0.1` 与时间戳不打码。
+7. 原生 UI 规范：透明一体化无重复标题栏（`.fullSizeContentView` + `titleVisibility = .hidden` + `titlebarAppearsTransparent = true`，尺寸约 `680 × 815` 完整展示 9 项不截断）；图标优先复用 `/Applications/Claude.app/Contents/Resources/` 官方图标（无桌面端时生成暖陶土色星芒 `AppIcon.icns`）；顶部栏仅留图标 + 「Claude护盾」+ 适当加大的「🔒 原版已锁定 / 📄 日志 / ⚙️ 设置」按钮（不堆砌多余 Clash/端口/IP 文本）；所有界面与通知对公网 IPv4/IPv6 前两段打码，保留 `127.0.0.1` 与时间戳不打码。
 
 【逐文件核心架构与加固设计（9 个文件）】
 
@@ -239,15 +239,15 @@
 ======================================================================
 阶段 4：可选安装终端 `claude` 防误敲保护（zsh wrapper）
 ======================================================================
-征得我同意后，在 `~/.zshrc` 末尾幂等追加一段轻量函数：当直接敲 `claude` 且 `HTTPS_PROXY` 不等于 `http://127.0.0.1:17897` 时，拒绝直接启动并提示「请通过 Claude 安全启动.app 启动 Claude Code 终端，或显式使用 `command claude` 绕过」。
+征得我同意后，在 `~/.zshrc` 末尾幂等追加一段轻量函数：当直接敲 `claude` 且 `HTTPS_PROXY` 不等于 `http://127.0.0.1:17897` 时，拒绝直接启动并提示「请通过 Claude护盾.app 启动 Claude Code 终端，或显式使用 `command claude` 绕过」。
 
 ======================================================================
 阶段 5：T0–T7 零侵扰全量隔离验收（每项必须真实执行并如实汇报）
 ======================================================================
-请按顺序执行以下全部验收（所有测试均针对 `~/claude-guard/build/Claude 安全启动.app` 隔离产物，严禁触碰运行中的 Claude、`17897` 与线上 `~/Library/`）：
+请按顺序执行以下全部验收（所有测试均针对 `~/claude-guard/build/Claude护盾.app` 隔离产物，严禁触碰运行中的 Claude、`17897` 与线上 `~/Library/`）：
 
-- **T0（测试前实时基线快照）**：仅采集进程 `pid`/`ppid`/`lstart`/`comm`（禁止输出 `ps args=`）、`lsof -nP -iTCP:17897 -sTCP:LISTEN`（仅 PID）及 `/Applications/Claude.app/Contents/MacOS/Claude`、线上 `config.json`、`score-cache.json`、`claude-guard.log`、`~/Applications/Claude 安全启动.app/Contents/MacOS/claude-guard` 的 `stat` 元数据。
-- **T1（隔离编译与签名）**：`cd ~/claude-guard && ./build.sh` + `codesign --verify --deep --strict "$HOME/claude-guard/build/Claude 安全启动.app"`，0 错误通过。
+- **T0（测试前实时基线快照）**：仅采集进程 `pid`/`ppid`/`lstart`/`comm`（禁止输出 `ps args=`）、`lsof -nP -iTCP:17897 -sTCP:LISTEN`（仅 PID）及 `/Applications/Claude.app/Contents/MacOS/Claude`、线上 `config.json`、`score-cache.json`、`claude-guard.log`、`~/Applications/Claude护盾.app/Contents/MacOS/claude-guard` 的 `stat` 元数据。
+- **T1（隔离编译与签名）**：`cd ~/claude-guard && ./build.sh` + `codesign --verify --deep --strict "$HOME/claude-guard/build/Claude护盾.app"`，0 错误通过。
 - **T2（`--self-test` 确定性 25 场景全量测试，`.strictLoopbackAllowlist`，零外网）**：
   固定合成配置（`expectedIP="203.0.113.209"`, `expectedCountry="JP"`, `minScore=85`, `requireGlobalMode=true`, `requireLuLu=true`, `enableDirectIPv6Probe=false`），逐场景核验精确失败/通过项集合、原因关键字、`allowsManualConfirm`、`LaunchGatePolicy` 与 `OutboundAttemptRecorder`：
   * S1 全健康（9/9 通过，正向断言业务与辅助计数 `>= 1`，`directIPv6 == 0`）；
@@ -272,8 +272,8 @@
 - **T6a（静态卫生、CLI 误输入与当次零残留）**：`--allow-real-claude`、`--gate-port 17897`、`--self-tset`、`--self-test --live-check` 均 `exit 2` 且不拉起 GUI；`strings` 扫 `build/` 二进制 + `grep` 扫 `Sources/`/`build.sh` 确认 0 个人硬编码；按当次登记临时目录与句柄确认 0 残留。
 - **T6b（`--live-check` 本机只读元数据审计）**：`.localMetadataOnly` 零网络发包、线上目录零写入，主动探针显式标 `SKIPPED`；`exit 0`（`OK`）或 `exit 10`（`AUDIT_COMPLETED_WITH_FINDINGS` 如实列出本机发现项）均视为审计完成，`exit 1`/`2` 为失败。
 - **T7（测试后基线复核与安装决策）**：比对 T0/T7 元数据快照确认无损（若因我本人操作自然变动则标为 `待人工复核`）。最后：
-  * 若当前**没有**运行中的 `Claude 安全启动.app` / `Claude.app`：将 `~/claude-guard/build/Claude 安全启动.app` 安装到 `~/Applications/Claude 安全启动.app`，写入我确认好的 `config.json`（`0600`）并打开体验；
-  * 若当前**正在运行**：**严禁覆盖** `~/Applications/Claude 安全启动.app`，保留已验证产物在 `~/claude-guard/build/Claude 安全启动.app`，给我一行关闭 Claude 后的平滑替换命令。
+  * 若当前**没有**运行中的 `Claude护盾.app` / `Claude.app`：将 `~/claude-guard/build/Claude护盾.app` 安装到 `~/Applications/Claude护盾.app`，写入我确认好的 `config.json`（`0600`）并打开体验；
+  * 若当前**正在运行**：**严禁覆盖** `~/Applications/Claude护盾.app`，保留已验证产物在 `~/claude-guard/build/Claude护盾.app`，给我一行关闭 Claude 后的平滑替换命令。
   * 并附给我一条可供我空闲时自行演练的独立抓包命令：`sudo tcpdump -i en0 -n 'not host <代理服务器IP> and (port 443 or port 53)'`。
 ```
 
@@ -283,10 +283,10 @@
 
 | 场景 | 操作方式 |
 | :--- | :--- |
-| **日常打开 Claude** | 打开 `~/Applications/Claude 安全启动.app`（可拖进 Dock），等待 9/9 全绿后点「安全打开」；可先开桌面端，再切到「Claude Code 终端」并发拉起多个项目目录终端 |
+| **日常打开 Claude** | 打开 `~/Applications/Claude护盾.app`（可拖进 Dock），等待 9/9 全绿后点「安全打开」；可先开桌面端，再切到「Claude Code 终端」并发拉起多个项目目录终端 |
 | **切手机热点后第 7 项 IPv6 报错** | 国内手机热点会自动下发运营商公网 IPv6。在「系统设置 → Wi-Fi → 当前热点详细信息 → TCP/IP → 配置 IPv6」选 **「仅本地链接」**，或终端执行 `sudo networksetup -setv6LinkLocal "Wi-Fi"`（USB 共享加跑 `sudo networksetup -setv6LinkLocal "iPhone USB"`），不影响 AirDrop 与正常上网；点「重新检测」即刻变绿 |
 | **更换节点 / 更换出口 IP / 换订阅** | 先在 Clash 切好目标订阅与固定节点，再点启动器右上角「⚙️ 设置」更新预期 IP / 国家 / 订阅后重新检测即可 |
 | **升级 `Claude.app` 后原版锁失效** | 升级覆盖后点击启动器右上角「🔓 原版未锁」一键重新上锁，并在 LuLu 中复核目录规则是否仍生效 |
 | **第三方评分站 `ip.net.coffee` 临时挂了** | 24 小时内自动复用同 IP 缓存；超过 24 小时且无缓存且出口 IP 已通过校验时，可人工确认无误后点击「人工核验并单次放行」（路由异常或评分过低时严禁放行） |
-| **平滑替换已验证的新构建产物** | 先在启动器内点「安全关闭」并退出 `Claude 安全启动.app`，再执行 `rm -rf ~/Applications/"Claude 安全启动.app" && cp -R ~/claude-guard/build/"Claude 安全启动.app" ~/Applications/` |
-| **彻底卸载并恢复原状** | 1. 启动器内点「解锁原版」或执行 `chmod 0755 /Applications/Claude.app/Contents/MacOS/Claude`；2. 删除 `~/Applications/Claude 安全启动.app`、`~/claude-guard`、`~/Library/Application Support/claude-guard`、`~/Library/Logs/claude-guard.log`；3. 如装了 zsh wrapper，从 `~/.zshrc` 删除对应片段；4. 如装了 LuLu，按需在 LuLu 中移除对应规则 |
+| **平滑替换已验证的新构建产物** | 先在启动器内点「安全关闭」并退出 `Claude护盾.app`，再执行 `rm -rf ~/Applications/"Claude护盾.app" && cp -R ~/claude-guard/build/"Claude护盾.app" ~/Applications/` |
+| **彻底卸载并恢复原状** | 1. 启动器内点「解锁原版」或执行 `chmod 0755 /Applications/Claude.app/Contents/MacOS/Claude`；2. 删除 `~/Applications/Claude护盾.app`、`~/claude-guard`、`~/Library/Application Support/claude-guard`、`~/Library/Logs/claude-guard.log`；3. 如装了 zsh wrapper，从 `~/.zshrc` 删除对应片段；4. 如装了 LuLu，按需在 LuLu 中移除对应规则 |

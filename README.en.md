@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🛡️ Claude Safe Launch (`Claude 安全启动`)
+# 🛡️ Claude Safe Launch (`Claude护盾`)
 
 **Dual-Layer Proxy Gate, DNS/IPv6 Leak Guard & LuLu Firewall Deployment Guide for Claude Desktop & Claude Code on macOS**
 
@@ -81,7 +81,7 @@ If you run **Claude Desktop** and **Claude Code CLI** behind **Clash Verge Rev /
 
 ### Step 3: Confirm Detected Settings & Verify
 1. Your AI assistant runs **Stage 0 read-only detection** first and asks you to confirm your target IP, country, profile UID/name (never URLs), DNS, IPv6, and Claude paths before changing anything.
-2. It compiles & ad-hoc signs a native SwiftUI app at `~/claude-guard/build/Claude 安全启动.app` (Apple Silicon & Intel compatible) and runs the full **T0–T7 non-destructive isolated verification matrix** (25 deterministic scenarios, gate cutoff, default-deny subprocess allowlist, and before/after baseline check).
+2. It compiles & ad-hoc signs a native SwiftUI app at `~/claude-guard/build/Claude护盾.app` (Apple Silicon & Intel compatible) and runs the full **T0–T7 non-destructive isolated verification matrix** (25 deterministic scenarios, gate cutoff, default-deny subprocess allowlist, and before/after baseline check).
 3. Once verified, it installs to `~/Applications/` (without overwriting any currently running instance) so you can launch Desktop + multiple Claude Code terminals safely behind `127.0.0.1:17897`.
 
 ---
@@ -150,7 +150,7 @@ When your exit IP and route checks pass, the launcher falls back to a valid 24-h
 <summary><strong>4. How do I cleanly uninstall everything?</strong></summary>
 
 1. Click Unlock in the launcher or run `chmod 0755 /Applications/Claude.app/Contents/MacOS/Claude`;
-2. Remove `~/Applications/Claude 安全启动.app`, `~/claude-guard`, `~/Library/Application Support/claude-guard`, and `~/Library/Logs/claude-guard.log`;
+2. Remove `~/Applications/Claude护盾.app`, `~/claude-guard`, `~/Library/Application Support/claude-guard`, and `~/Library/Logs/claude-guard.log`;
 3. Remove the optional `claude` wrapper function from `~/.zshrc` if installed;
 4. Remove the Claude directory rules in LuLu if installed.
 </details>
